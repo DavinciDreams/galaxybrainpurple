@@ -1,0 +1,171 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 30% 98%;
+    --foreground: 240 10% 3.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+
+    --primary: 255 92% 76%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+
+    --accent: 262 83% 58%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 255 92% 76%;
+
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 255 92% 76%;
+    --primary-foreground: 240 5.9% 10%;
+
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+
+    --accent: 262 83% 58%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 255 92% 76%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Galaxy-themed grid pattern for infinite canvas */
+.bg-galaxy-grid {
+  background-size: 40px 40px;
+  background-image: linear-gradient(to right, rgba(124, 126, 238, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(124, 126, 238, 0.1) 1px, transparent 1px);
+}
+
+.dark .bg-galaxy-grid {
+  background-image: linear-gradient(to right, rgba(124, 126, 238, 0.15) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(124, 126, 238, 0.15) 1px, transparent 1px);
+}
+
+/* Star field background */
+.bg-stars {
+  background-color: #24214d;
+  background-image: radial-gradient(white, rgba(255, 255, 255, 0.2) 2px, transparent 2px),
+    radial-gradient(white, rgba(255, 255, 255, 0.15) 1px, transparent 1px),
+    radial-gradient(white, rgba(255, 255, 255, 0.1) 2px, transparent 2px);
+  background-size: 550px 550px, 350px 350px, 250px 250px;
+  background-position: 0 0, 40px 60px, 130px 270px;
+}
+
+/* Notebook paper styling */
+.notebook-paper {
+  background-color: white;
+  background-image: linear-gradient(90deg, transparent 39px, #7c7eee 39px, #7c7eee 41px, transparent 41px),
+    linear-gradient(#e2e4fd .1em, transparent .1em);
+  background-size: 100% 1.2em;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.dark .notebook-paper {
+  background-color: #1e1e2d;
+  background-image: linear-gradient(90deg, transparent 39px, #6561e3 39px, #6561e3 41px, transparent 41px),
+    linear-gradient(rgba(124, 126, 238, 0.2) .1em, transparent .1em);
+}
+
+/* Node styling */
+.node {
+  @apply rounded-lg shadow-md transition-all duration-200;
+}
+
+.node-galaxy {
+  @apply bg-white dark:bg-gray-900 border border-galaxy-300;
+  box-shadow: 0 0 15px rgba(124, 126, 238, 0.3);
+}
+
+.node-nebula {
+  @apply bg-white dark:bg-gray-900 border border-nebula-300;
+  box-shadow: 0 0 15px rgba(157, 69, 231, 0.3);
+}
+
+.node:hover {
+  @apply transform scale-[1.02];
+  box-shadow: 0 0 20px rgba(124, 126, 238, 0.5);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(124, 126, 238, 0.1);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(124, 126, 238, 0.5);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(124, 126, 238, 0.7);
+}
+
+/* Floating animation for elements */
+.floating {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Glowing effect for important elements */
+.glow-effect {
+  animation: pulse-glow 4s ease-in-out infinite;
+}
+
+/* Star twinkle effect */
+.star {
+  @apply absolute rounded-full bg-white;
+  animation: star-twinkle var(--twinkle-duration, 3s) ease-in-out infinite;
+  animation-delay: var(--twinkle-delay, 0s);
+}
